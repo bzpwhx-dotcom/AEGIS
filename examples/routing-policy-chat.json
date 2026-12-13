@@ -1,0 +1,10 @@
+{"providers":["claude"],"delegation":false,"git":"off","api_spending":false,"cross_provider":false,
+ "max_parallel":1,"max_attempts":2,"telemetry":false,"models":[],
+ "routes":{
+  "search":{"kind":"deterministic"},"mechanical":{"kind":"deterministic"},"git":{"kind":"deterministic"},
+  "tests_run":{"kind":"deterministic"},
+  "documentation":{"kind":"coordinator"},"exploration":{"kind":"coordinator"},"simple_code":{"kind":"coordinator"},
+  "tests_write":{"kind":"coordinator"},"complex_code":{"kind":"coordinator"},"debugging":{"kind":"coordinator"},
+  "specialist_review":{"kind":"coordinator"},
+  "architecture":{"kind":"coordinator"},"methodology":{"kind":"coordinator"},"strategy":{"kind":"coordinator"},
+  "security_decision":{"kind":"coordinator"},"final_verification":{"kind":"coordinator"}}}

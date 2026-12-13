@@ -1,0 +1,26 @@
+{
+  "aegis_version": "1.1",
+  "role": "worker",
+  "session": "B-cap34",
+  "workstream": "cap34",
+  "objective": "Redigere il capitolo 3.4 'Sicurezza dei sistemi e delle applicazioni' della risposta tecnica (gara fittizia GX-01)",
+  "owner": "A-coord",
+  "dependencies": {"start_after": ["glossario"], "integrate_after": []},
+  "model": "Claude Opus 5.5",
+  "effort": "medium",
+  "skills": ["research"],
+  "tools": ["lettura file di progetto", "python per conteggi"],
+  "context": ["bando/disciplinare.pdf §3.4 pp. 41-43", "offerta/glossario.md", "offerta/requisiti.csv righe R34-01..R34-06"],
+  "writable_scope": ["offerta/cap34/"],
+  "forbidden_actions": ["modificare altri capitoli", "inventare certificazioni o SLA", "inviare o pubblicare"],
+  "output": "offerta/cap34/cap34.md",
+  "acceptance": [
+    "copre R34-01..R34-06 con riferimento esplicito per ciascuno",
+    "massimo 6 pagine (conteggio eseguito)",
+    "ogni certificazione o numero ha una fonte nel fascicolo aziendale"
+  ],
+  "attempt_limit": 2,
+  "deadline": "fissata dal coordinatore prima del claim",
+  "budget": "ignoto (quota piano, non API)",
+  "evidence_format": "templates/evidence.md"
+}

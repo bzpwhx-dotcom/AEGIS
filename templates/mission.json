@@ -1,0 +1,22 @@
+{
+  "aegis_version": "1.1",
+  "role": "worker",
+  "session": null,
+  "workstream": null,
+  "objective": "",
+  "owner": "",
+  "dependencies": {"start_after": [], "integrate_after": []},
+  "model": null,
+  "effort": null,
+  "skills": [],
+  "tools": [],
+  "context": [],
+  "writable_scope": [],
+  "forbidden_actions": [],
+  "output": "",
+  "acceptance": [],
+  "attempt_limit": 2,
+  "deadline": null,
+  "budget": null,
+  "evidence_format": "templates/evidence.md"
+}
