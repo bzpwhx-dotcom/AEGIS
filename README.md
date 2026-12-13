@@ -1,47 +1,44 @@
 # AEGIS v1.1
 
-**Autore e contatto** · Alessandro Piana · [Alessandro.Piana@DXC.com](mailto:Alessandro.Piana@DXC.com) · [Profilo LinkedIn](https://www.linkedin.com/in/alessandro-piana-1a22496a/)
+**Adaptive Engineering, Governance & Intelligence System** is an agent skill for coordinating AI work across multiple steps, tools, and chats. It helps you answer three questions about a result. Who made the decision? Which tools were available? What evidence shows that the work is complete?
 
-**Adaptive Engineering, Governance & Intelligence System** è una skill per coordinare il lavoro di un assistente AI quando un incarico richiede più passaggi, strumenti o chat. Aiuta a rispondere a tre domande concrete. Chi ha preso una decisione? Quali strumenti erano disponibili? Quale prova permette di considerare concluso il lavoro?
+**Author** · Alessandro Piana · [Alessandro.Piana@DXC.com](mailto:Alessandro.Piana@DXC.com) · [LinkedIn](https://www.linkedin.com/in/alessandro-piana-1a22496a/)
 
-L’utente stabilisce obiettivo e permessi. Un agente coordinatore divide il lavoro, sceglie gli strumenti di cui ha verificato la disponibilità e decide se accettare i risultati. In una revisione software, per esempio, una chat può proporre una correzione e un’altra controllarla. Prima di accettarla, il coordinatore distingue i test effettivamente eseguiti dalle verifiche ancora da fare e registra le prove disponibili.
+[Read the white paper (Word)](AEGIS-v1.1-White-Paper.docx) · [Download the v1.1 package](https://github.com/bzpwhx-dotcom/AEGIS/releases/download/v1.1/AEGIS-v1.1.zip) · [Open the skill instructions](SKILL.md)
 
-La versione 1.1 include un protocollo per coordinare più chat sullo stesso obiettivo, 16 skill di consultazione e strumenti per scegliere a chi affidare un compito. Per vedere come funziona in pratica, esplora [l’esempio su due chat](examples/README.md).
+## How it works
 
-[Scarica il white paper di Alessandro Piana (Word, in inglese)](./AEGIS-v1.1-White-Paper.docx) · [Apri le istruzioni della skill](./SKILL.md)
+The user sets the goal and grants permissions. A coordinating agent divides the work, checks which tools are available, and decides whether the evidence is sufficient to accept a result.
 
-## Tabella delle versioni
+For example, one chat can propose a software fix and another can review it. Before accepting the fix, the coordinator records which tests actually ran, what they showed, and what still needs checking. The [two-chat example](examples/README.md) shows how the chats share a goal and hand off their findings.
 
-| Versione | Data | Pacchetto | Modifiche |
-|---|---|---|---|
-| 1.0 | — | `AEGIS-v1.0.zip` | Prima integrazione di Adaptive Routing 2.1 HCAA, RSI e della libreria Matt Pocock completa |
-| 1.1 | 2026-12-13 | `AEGIS-v1.1.skill` | Il core diventa fonte di verità (fonti originali assorbite e rimosse); libreria ridotta alle 16 skill invocabili dal modello; catalogo pulito con stabilità e provenienza; regole per le chiamate tra skill; `routing.py` con provider configurabili, `delegation` ed errori espliciti; `coord.py` e `core/multi-session.md` per il coordinamento tra chat; matrice runtime; playbook estesi più `bid-security`; esempio completo; casi di prova comportamentali; NOTICE delle licenze. Dettaglio e verifiche in `VALIDATION.md` |
+## Installation
 
-Ogni documento del pacchetto riporta "AEGIS v1.1" nel titolo.
+Extract the release ZIP and register the `AEGIS/` folder using your runtime’s skill installation mechanism. The entry point is `SKILL.md`.
 
-## Installazione
+AEGIS consults the 16 reference skills in `library/skills/` on demand. Each retains its original instructions under the name `SKILL.upstream.md`. To install one independently, copy its folder and rename that file to `SKILL.md`.
 
-Un solo ingresso: `SKILL.md`. Rendi disponibile la cartella `AEGIS/` come skill con il meccanismo del tuo runtime. Le 16 skill in `library/skills/` sono materiale di consultazione che AEGIS legge su richiesta. Il loro `SKILL.md` è rinominato `SKILL.upstream.md`, con contenuto identico: così il pacchetto ha un solo ingresso e nessun runtime le registra come skill separate. Per installarne una in modo nativo, copia la sua cartella e rinomina il file in `SKILL.md`.
+The [catalog](library/catalog.json) lists 24 additional user-invoked skills under `human_only_not_bundled`. Install any you need directly from upstream. AEGIS leaves plugin, hook, and dependency installation to the user.
 
-Le 24 skill riservate all'utente non sono incluse. Se ti servono, installale da upstream con il meccanismo nativo; AEGIS non installa plugin, hook o dipendenze. L'elenco è in `library/catalog.json` → `human_only_not_bundled`.
+## Repository guide
 
-## Struttura
+| Path | Contents |
+| --- | --- |
+| [core/](core/) | Operating protocol, capability routing, evidence-driven improvement (RSI), and coordination across chats |
+| [references/](references/) | Runtime capabilities with status and dates |
+| [playbooks/](playbooks/) | Engineering, research, business, and bid-security playbooks |
+| [templates/](templates/) | Mission, evidence, experiment, and handoff templates |
+| [examples/](examples/) and [evals/](evals/) | A worked example and behavioral test cases |
+| [toolbox/](toolbox/) | Routing, assurance, and coordination scripts with 35 tests |
+| [library/](library/) | Catalog and 16 reference skills by Matt Pocock |
+| [NOTICE.md](NOTICE.md) and [VALIDATION.md](VALIDATION.md) | Attribution, licensing details, design decisions, and validation records |
 
-```
-AEGIS/
-├── SKILL.md                 ingresso, costituzione, ciclo
-├── core/                    fonte di verità (protocollo, routing, RSI, multi-sessione)
-├── references/              matrice runtime con stato e data
-├── playbooks/               engineering, research, business, bid-security
-├── templates/               mission, evidence, experiment, handoff
-├── examples/                caso completo su due chat
-├── evals/                   casi di prova comportamentali
-├── toolbox/                 routing.py, hcaa.py, coord.py + 35 test
-├── library/                 16 skill Matt Pocock (MIT) + catalogo
-├── NOTICE.md                licenze e provenienza
-└── VALIDATION.md            ragionamento e verifica di ogni modifica
-```
+## Version history
 
-## Limiti
+**1.1 · December 13, 2026.** The core directory consolidates the protocol. This release adds configurable routing and delegation, multi-chat coordination, a runtime capability matrix, expanded playbooks, behavioral test cases, and the first white paper. The reference library contains 16 model-invoked skills, with provenance and stability information in the catalog.
 
-AEGIS non è un orchestratore autonomo né un confine di sicurezza. Non ha verificato l'accesso a un runtime multi-agente reale, a modelli o account: la matrice runtime è un punto di partenza da verificare. La licenza delle componenti AEGIS è ancora da dichiarare (`NOTICE.md`).
+**1.0.** The first package combined Adaptive Routing 2.1 (HCAA Edition), RSI, and the full Matt Pocock skills library.
+
+## Scope and limits
+
+AEGIS provides coordination instructions. The host runtime controls execution and enforces security boundaries. Verify access to models, accounts, and multi-agent execution in your own environment before relying on entries in the runtime matrix. The licensing status of the AEGIS components is documented in [NOTICE.md](NOTICE.md).
